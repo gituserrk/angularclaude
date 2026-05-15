@@ -1,0 +1,109 @@
+<div class="form-container">
+  <div class="form-header">
+    <button mat-icon-button (click)="onCancel()" class="back-btn" matTooltip="Back to list">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div>
+      <h1 class="page-title">{{ isEditMode ? 'Edit Employee' : 'Add Employee' }}</h1>
+      <p class="page-subtitle">{{ isEditMode ? 'Update employee information' : 'Fill in the details to add a new employee' }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p class="loading-text">Loading employee data...</p>
+  </div>
+
+  <mat-card class="form-card" *ngIf="!isLoading">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+        <h3 class="section-title">Personal Information</h3>
+        <div class="form-grid">
+
+          <mat-form-field appearance="outline">
+            <mat-label>First Name</mat-label>
+            <input matInput formControlName="firstName" placeholder="John" autocomplete="off">
+            <mat-error *ngIf="isInvalid('firstName')">{{ getError('firstName') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Last Name</mat-label>
+            <input matInput formControlName="lastName" placeholder="Doe" autocomplete="off">
+            <mat-error *ngIf="isInvalid('lastName')">{{ getError('lastName') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email Address</mat-label>
+            <input matInput formControlName="email" placeholder="john.doe@company.com" type="email" autocomplete="off">
+            <mat-icon matSuffix>email</mat-icon>
+            <mat-error *ngIf="isInvalid('email')">{{ getError('email') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone Number</mat-label>
+            <input matInput formControlName="phone" placeholder="555-0100" autocomplete="off">
+            <mat-icon matSuffix>phone</mat-icon>
+            <mat-error *ngIf="isInvalid('phone')">{{ getError('phone') }}</mat-error>
+          </mat-form-field>
+
+        </div>
+
+        <h3 class="section-title">Employment Details</h3>
+        <div class="form-grid">
+
+          <mat-form-field appearance="outline">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="department">
+              <mat-option *ngFor="let dept of departments" [value]="dept">{{ dept }}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="isInvalid('department')">{{ getError('department') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Position</mat-label>
+            <mat-select formControlName="position">
+              <mat-option *ngFor="let pos of positions" [value]="pos">{{ pos }}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="isInvalid('position')">{{ getError('position') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Annual Salary (USD)</mat-label>
+            <input matInput formControlName="salary" placeholder="75000" type="number" min="0">
+            <span matPrefix>$&nbsp;</span>
+            <mat-error *ngIf="isInvalid('salary')">{{ getError('salary') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Hire Date</mat-label>
+            <input matInput formControlName="hireDate" type="date">
+            <mat-icon matSuffix>calendar_today</mat-icon>
+            <mat-error *ngIf="isInvalid('hireDate')">{{ getError('hireDate') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Employment Status</mat-label>
+            <mat-select formControlName="status">
+              <mat-option value="Active">Active</mat-option>
+              <mat-option value="Inactive">Inactive</mat-option>
+            </mat-select>
+            <mat-error *ngIf="isInvalid('status')">{{ getError('status') }}</mat-error>
+          </mat-form-field>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="button" mat-stroked-button (click)="onCancel()" [disabled]="isSaving">
+            Cancel
+          </button>
+          <button type="submit" mat-raised-button color="primary" [disabled]="isSaving">
+            <mat-spinner *ngIf="isSaving" diameter="18" class="btn-spinner"></mat-spinner>
+            {{ isSaving ? 'Saving...' : (isEditMode ? 'Update Employee' : 'Add Employee') }}
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

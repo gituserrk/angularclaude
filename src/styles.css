@@ -1,1 +1,35 @@
-/* You can add global styles to this file, and also import other style files */
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+/* Snackbar theming */
+.snack-success .mdc-snackbar__surface {
+  background-color: #43a047 !important;
+}
+
+.snack-error .mdc-snackbar__surface {
+  background-color: #e53935 !important;
+}
+
+/* Confirm dialog icon alignment */
+.dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dialog-message {
+  color: #555;
+  margin: 0;
+}
